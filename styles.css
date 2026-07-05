@@ -1,0 +1,410 @@
+:root {
+    --primary: #4361ee;
+    --accent: #7209b7;
+    --success: #4cc9f0;
+    --pink: #f72585;
+    --glass: rgba(255, 255, 255, 0.08);
+    --glass-border: rgba(255, 255, 255, 0.15);
+    --shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+    min-height: 100vh;
+    color: #fff;
+    direction: rtl;
+    overflow-x: hidden;
+}
+
+/* خلفية متحركة */
+.background-animation {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.background-animation::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    top: -50%;
+    left: -50%;
+    background: radial-gradient(circle, rgba(67, 97, 238, 0.08) 0%, transparent 60%);
+    animation: rotate 25s linear infinite;
+}
+
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* عرض كامل */
+.container { max-width: 100%; }
+
+/* شعار */
+.logo-icon {
+    font-size: 3.5rem;
+    background: linear-gradient(45deg, var(--primary), var(--accent), var(--success));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: float 3s ease-in-out infinite;
+    filter: drop-shadow(0 4px 12px rgba(67, 97, 238, 0.3));
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+.display-5 { font-size: 1.9rem; font-weight: 800; }
+
+.lead { 
+    font-size: 0.95rem;
+    background: linear-gradient(45deg, var(--primary), var(--success));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-weight: 600;
+}
+
+.credit-badge {
+    display: inline-flex;
+    align-items: center;
+    background: linear-gradient(135deg, rgba(67,97,238,0.15), rgba(114,9,183,0.15));
+    border: 1px solid var(--glass-border);
+    color: rgba(255,255,255,0.8);
+    padding: 8px 20px;
+    border-radius: 50px;
+    font-size: 0.82rem;
+    margin-top: 15px;
+    box-shadow: var(--shadow);
+}
+
+.credit-badge i { color: var(--success); margin-left: 8px; }
+
+/* البطاقات الزجاجية - متوافقة مع كل المتصفحات */
+.glass-card {
+    background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+    border-color: rgba(67,97,238,0.3);
+}
+
+.card-header.glass-header {
+    background: linear-gradient(135deg, rgba(67,97,238,0.25), rgba(114,9,183,0.25));
+    border-bottom: 1px solid var(--glass-border);
+    padding: 16px 20px;
+}
+
+.card-header h5 { font-size: 0.95rem; font-weight: 700; }
+
+/* الحقول */
+.glass-input {
+    background: rgba(255,255,255,0.05);
+    border: 2px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: #fff;
+    font-size: 0.92rem;
+    transition: 0.3s;
+}
+
+.glass-input:focus {
+    background: rgba(255,255,255,0.08);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(67,97,238,0.15);
+    outline: none;
+}
+
+.glass-input::placeholder { color: rgba(255,255,255,0.4); }
+
+.form-label { font-size: 0.88rem; font-weight: 600; color: rgba(255,255,255,0.7); margin-bottom: 6px; }
+.form-text { font-size: 0.8rem; color: rgba(255,255,255,0.5); }
+
+/* الأزرار */
+.glass-btn {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    border: none;
+    border-radius: 12px;
+    padding: 12px 24px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.glass-btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--accent), var(--primary));
+    z-index: -1;
+    opacity: 0;
+    transition: 0.3s;
+}
+
+.glass-btn:hover::before { opacity: 1; }
+.glass-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(67,97,238,0.3);
+}
+
+.glass-btn-outline {
+    background: transparent;
+    border: 2px solid var(--primary);
+    color: var(--primary);
+}
+
+.glass-btn-outline:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+/* بيانات الطالب - في النص */
+.student-data-container {
+    background: linear-gradient(135deg, rgba(67,97,238,0.1), rgba(114,9,183,0.1));
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 15px;
+    position: relative;
+    overflow: hidden;
+}
+
+.student-data-container::before {
+    content: '';
+    position: absolute;
+    inset: -50%;
+    background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 60%);
+    animation: pulse 5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.05); opacity: 1; }
+}
+
+.data-item {
+    text-align: center;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--glass-border);
+    position: relative;
+    z-index: 1;
+}
+
+.data-item:last-child { border-bottom: none; }
+
+.data-label {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--success);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.data-label i {
+    margin-left: 6px;
+    font-size: 0.85rem;
+}
+
+.data-value {
+    font-size: 1.05rem;
+    color: #fff;
+    text-align: center;
+}
+
+.data-value > .d-flex {
+    flex-direction: column;
+    align-items: center;
+}
+
+.text-value {
+    font-family: 'Courier New', monospace;
+    background: rgba(255,255,255,0.05);
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--glass-border);
+    font-size: 0.92rem;
+    display: inline-block;
+    margin-bottom: 8px;
+    direction: ltr;
+}
+
+/* أزرار النسخ */
+.copy-btn-single {
+    background: linear-gradient(135deg, var(--success), #2ecc71);
+    border: none;
+    border-radius: 8px;
+    padding: 6px 18px;
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+    display: inline-flex;
+    align-items: center;
+}
+
+.copy-btn-single:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(76,201,240,0.3);
+}
+
+.copy-btn-single.copied {
+    background: linear-gradient(135deg, #27ae60, #2ecc71);
+    animation: copyPulse 0.4s ease;
+}
+
+@keyframes copyPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* رابط النتيجة */
+.result-link-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--pink), var(--accent));
+    color: #fff;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    transition: 0.3s;
+    width: 100%;
+}
+
+.result-link-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(247,37,133,0.3);
+    color: #fff;
+}
+
+.result-link-btn i { margin-left: 8px; }
+
+/* تذييل */
+.footer {
+    background: rgba(0,0,0,0.3);
+    border-top: 1px solid var(--glass-border);
+    margin-top: 50px;
+    padding: 20px 0;
+}
+
+.footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+}
+
+.footer p { font-size: 0.85rem; color: rgba(255,255,255,0.5); }
+
+/* أنيميشن */
+.fade-in-up {
+    animation: fadeInUp 0.7s ease-out forwards;
+    opacity: 0;
+}
+
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.shake { animation: shake 0.5s ease-in-out; }
+
+@keyframes shake {
+    0%,100% { transform: translateX(0); }
+    10%,30%,50%,70%,90% { transform: translateX(-5px); }
+    20%,40%,60%,80% { transform: translateX(5px); }
+}
+
+/* سكرول */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--primary), var(--accent));
+    border-radius: 3px;
+}
+
+/* إدارة */
+.admin-header {
+    background: linear-gradient(135deg, rgba(26,26,46,0.95), rgba(22,33,62,0.95));
+    border-bottom: 1px solid var(--glass-border);
+    padding: 28px 0;
+}
+
+.stat-card-admin {
+    background: linear-gradient(135deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
+    padding: 22px;
+    transition: 0.3s;
+}
+
+.stat-card-admin:hover {
+    border-color: var(--primary);
+    box-shadow: 0 8px 24px rgba(67,97,238,0.15);
+}
+
+.stat-card-admin .stat-icon {
+    font-size: 2.2rem;
+    background: linear-gradient(45deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.table {
+    background: rgba(255,255,255,0.03);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.table thead { background: linear-gradient(135deg, var(--primary), var(--accent)); }
+.table tbody tr { border-bottom: 1px solid var(--glass-border); }
+.table tbody tr:hover { background: rgba(67,97,238,0.08); }
+
+/* استجابة */
+@media (max-width: 576px) {
+    .container { padding: 0 14px; }
+    .display-5 { font-size: 1.4rem; }
+    .logo-icon { font-size: 2.8rem; }
+    .data-value { font-size: 0.95rem; }
+    .text-value { font-size: 0.85rem; }
+}
